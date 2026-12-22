@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read # checkout
+      pull-requests: read # detect
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup tools
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: 2026.12.6
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Lint workflows
+        run: jactionlint --profile pedantic --strict-exit
+
+      - name: Type check
+        run: pnpm run typecheck
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Test
+        run: pnpm test
+
+      - name: Run detect with the runner's Node
+        id: detect
+        if: ${{ github.event_name == 'pull_request' }}
+        uses: $/autofix/detect
+
+      - name: Check the outputs of detect
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          REGENERATE: ${{ steps.detect.outputs.regenerate }}
+        run: '[[ "$REGENERATE" == true || "$REGENERATE" == false ]]'

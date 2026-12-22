@@ -1,0 +1,18 @@
+name: Detect autofix targets
+description: Decide from the files changed in the pull request whether generated files need to be regenerated.
+
+inputs:
+  github-token:
+    description: Token used to list the files of the pull request (pull-requests read)
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  regenerate:
+    description: "true when a source of the generated files changed"
+  lock-mise:
+    description: "true when mise.lock needs to be regenerated too"
+
+runs:
+  using: node24
+  main: index.ts
