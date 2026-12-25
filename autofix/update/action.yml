@@ -1,12 +1,20 @@
 name: Regenerate and push
-description: Regenerate mise.lock, the Terraform READMEs and actions.lock, then push the difference to the checked out branch.
+description: Regenerate mise.lock, the Terraform READMEs and actions.lock, optionally format and lock Terraform, then push the difference to the checked out branch.
 
 inputs:
   lock-mise:
     description: Run mise lock. Pass the lock-mise output of the detect action
     required: true
+  fix-terraform:
+    description: Run terraform fmt, and terraform providers lock for the roots whose provider constraints changed
+    required: false
+    default: "false"
+  terraform-platforms:
+    description: Platforms to pass to terraform providers lock, separated by spaces
+    required: false
+    default: linux_amd64 linux_arm64 darwin_arm64
   github-token:
-    description: Token used by gh actions-lock to read public actions. Not used to push
+    description: Token used by gh actions-lock to read public actions, and with fix-terraform to list the files of the pull request (pull-requests read). Not used to push
     required: false
     default: ${{ github.token }}
   commit-message:
