@@ -22,7 +22,7 @@ autofix:
     pushed: ${{ steps.update.outputs.pushed }}
   steps:
     - id: detect
-      uses: NaokiTsuchiya/actions/autofix/detect@<SHA> # v1.0.0
+      uses: NaokiTsuchiya/actions/autofix/detect@<SHA> # v1.1.0
 
     - id: app-token
       if: ${{ steps.detect.outputs.regenerate == 'true' }}
@@ -43,7 +43,7 @@ autofix:
 
     - id: update
       if: ${{ steps.detect.outputs.regenerate == 'true' }}
-      uses: NaokiTsuchiya/actions/autofix/update@<SHA> # v1.0.0
+      uses: NaokiTsuchiya/actions/autofix/update@<SHA> # v1.1.0
       with:
         lock-mise: ${{ steps.detect.outputs.lock-mise }}
 ```
