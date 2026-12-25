@@ -11,6 +11,7 @@ PR で変わったファイルに合わせて生成ファイルを作り直し�
 
 ## 使い方
 
+<!-- x-release-please-start-version -->
 ```yaml
 autofix:
   runs-on: ubuntu-26.04
@@ -46,6 +47,7 @@ autofix:
       with:
         lock-mise: ${{ steps.detect.outputs.lock-mise }}
 ```
+<!-- x-release-please-end -->
 
 ## 呼び出す側に残すもの
 
